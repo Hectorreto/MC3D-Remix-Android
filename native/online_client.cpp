@@ -193,7 +193,6 @@ std::unordered_map<uint32_t, int> g_peer_bot_modes;
 std::unordered_map<uint32_t, uint64_t> g_bot_tx_last_ms;
 std::unordered_set<uint32_t> g_sticky_peers;
 uint64_t g_last_sticky_swap_ms = 0;
-std::atomic<bool> g_diag_upload_requested{false};
 VehicleAppearance g_local_vehicle{};
 bool g_local_vehicle_sent_in_room = false;
 std::atomic<bool> g_bot_authority{false};
@@ -1311,23 +1310,8 @@ void TickCruise(bool in_career_cruise, uint32_t city_id, bool has_car,
     }
 }
 
-void NotifyMainMenuEntered(const std::string& server_url, const std::string& username) {
-    if (g_diag_upload_requested.exchange(true, std::memory_order_acq_rel)) {
-        return;
-    }
-    const std::string url = server_url.empty() ? "server-mc3dr.mininxd.tech" : server_url;
-    const std::string user = username.empty() ? "Player" : username;
-    const std::string uid = EnsureLocalUserId();
-    WithActivity("onlineUploadDiagnostics", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",
-                 [&](JNIEnv* env, jobject a, jmethodID m) {
-                     jstring jurl = env->NewStringUTF(url.c_str());
-                     jstring juser = env->NewStringUTF(user.c_str());
-                     jstring juid = env->NewStringUTF(uid.c_str());
-                     env->CallVoidMethod(a, m, jurl, juser, juid);
-                     env->DeleteLocalRef(jurl);
-                     env->DeleteLocalRef(juser);
-                     env->DeleteLocalRef(juid);
-                 });
+// The automatic diagnostic log upload is disabled in this fork: logs stay on the device.
+void NotifyMainMenuEntered(const std::string& /*server_url*/, const std::string& /*username*/) {
 }
 
 void CollectRemoteVehicles(std::vector<RemoteVehicleState>& out) {
