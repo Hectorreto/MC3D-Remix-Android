@@ -220,7 +220,7 @@ void Loaded() {
 
         uint32_t v = 0;
         switch (index) {
-            case 7:   v = 1; break;                   // XC_LANGUAGE (1 = English)
+            case 7:   v = 5; break;                   // XC_LANGUAGE (5 = Spanish)
             case 8:   v = video_flags; break;         // XC_VIDEO_FLAGS
             case 9:   v = 0; break;                   // XC_AUDIO_FLAGS (stereo)
             case 0xA: v = 0; break;                   // XC_MAX_GAME_SAVE_BLOCKS (0 = unlimited / no parental restriction)
@@ -244,7 +244,7 @@ void Loaded() {
                 std::memset(kernel::HostPtr(value), 0, len);
                 kernel::W32(value + 0x2C, game_region);           // factory game region
                 kernel::W32(value + 0x58, av_region);             // factory video standard
-                kernel::W32(value + 0xE8, 1);                     // language: English
+                kernel::W32(value + 0xE8, 5);                     // language: Spanish
                 kernel::W32(value + 0xEC, video_flags);           // video flags
                 kernel::W32(value + 0xF0, 0);                     // audio flags: stereo
             }
