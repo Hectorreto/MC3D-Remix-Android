@@ -107,7 +107,7 @@ declare namespace mc3 {
     type Vehicle = {
       id: string;
       name: string;
-      class: "Tuner" | "Luxury" | "Exotic" | "SUV" | "Muscle";
+      class: "Tuner" | "Luxury" | "Exotic" | "SUV" | "Muscle" | "Chopper" | "SportBike";
       physics?: string;
       offset_y?: number;
     } & (({ body_mesh: number; obj?: never; wheels?: Wheel[] } &

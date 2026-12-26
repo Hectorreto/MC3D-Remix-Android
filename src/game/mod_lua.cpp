@@ -46,7 +46,7 @@ namespace {
 namespace fs = std::filesystem;
 using logx::Level;
 
-constexpr char kSdkVersion[] = "0.1.11";
+constexpr char kSdkVersion[] = "0.1.12";
 constexpr int kMaxInstructionsPerCall = 2000000;
 constexpr size_t kMaxButtonsTotal = 16u;
 constexpr size_t kMaxButtonsPerMod = 4u;
@@ -455,7 +455,7 @@ int LuaCarRegisterVehicle(lua_State* L) {
     def.name = text("name");
     def.physics = text("physics");
     const std::string cls = text("class");
-    constexpr const char* types[] = {"Tuner", "Luxury", "Exotic", "SUV", "Muscle"};
+    constexpr const char* types[] = {"Tuner", "Luxury", "Exotic", "SUV", "Muscle", "Chopper", "SportBike"};
     def.type = std::find(std::begin(types), std::end(types), cls) - std::begin(types);
     def.obj = text("obj");
     def.axes = text("axes", "x y z");

@@ -129,7 +129,7 @@ mc3.car = {}
 ---@class mc3.Vehicle
 ---@field id string Unique within the mod folder.
 ---@field name string Garage label, up to 48 printable ASCII characters.
----@field class 'Tuner'|'Luxury'|'Exotic'|'SUV'|'Muscle'
+---@field class 'Tuner'|'Luxury'|'Exotic'|'SUV'|'Muscle'|'Chopper'|'SportBike'
 ---@field physics? string Stock model key from the same class.
 ---@field obj? string Original OBJ path within the mod.
 ---@field axes? string Signed axis order, default x y z.
@@ -141,7 +141,7 @@ mc3.car = {}
 ---@field customization? 'color'|'none'
 ---@field paint_material? integer Zero-based body material for customization='color'.
 
----Register a garage car during mod load. The game resolves physics on garage entry.
+---Register a garage vehicle during mod load. The game resolves physics on garage entry.
 ---@param vehicle mc3.Vehicle
 ---@return true|nil ok
 ---@return string|nil error

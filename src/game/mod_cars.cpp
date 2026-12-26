@@ -170,8 +170,8 @@ bool Register(VehicleDef def, const std::string& dir, std::string& error, uint32
     if (def.owner.empty() || !ValidText(def.name, 48) || !ValidText(def.id, 48) ||
         def.id.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-") != std::string::npos) {
         error = "invalid id or display name";
-    } else if (def.type > 4 || (!def.physics.empty() && (!ValidText(def.physics, 15) || !def.physics.starts_with("vp_")))) {
-        error = "expected a car class and optional stock vp_ model (15 characters max)";
+    } else if (def.type > 6 || (!def.physics.empty() && (!ValidText(def.physics, 15) || !def.physics.starts_with("vp_")))) {
+        error = "expected a vehicle class and optional stock vp_ model (15 characters max)";
     } else if (!std::isfinite(def.offset_y) || std::abs(def.offset_y) > 5 ||
                !world::ValidCarMesh(def.body_mesh, dir, def.paint_material)) {
         error = "invalid body mesh, paint material or vertical offset";

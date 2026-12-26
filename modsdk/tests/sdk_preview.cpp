@@ -187,7 +187,7 @@ static void check_lua() {
     std::ofstream(mods / "beta/main.lua") << "print('beta only')";
     std::ofstream(mods / "alpha/test.mesh") << "version: 1.10\nverts: 1\nv 0 0 0\n";
     std::ofstream(mods / "alpha/main.lua") << R"lua(
-        assert(mc3.version == '0.1.11' and mc3.car.get_scale().x == 1)
+        assert(mc3.version == '0.1.12' and mc3.car.get_scale().x == 1)
         assert(mc3.car.set_scale(-1, 2, 500))
         local s = mc3.car.get_scale()
         assert(math.abs(s.x - 0.01) < 0.00001 and s.y == 2 and s.z == 100)
@@ -200,6 +200,16 @@ static void check_lua() {
         assert(not mc3.world.load_mesh('../test.mesh'))
         mc3.on('init', function()
             local id = assert(mc3.world.load_mesh('test.mesh'))
+            assert(mc3.car.register_vehicle({
+                id='test-chopper', name='Test Chopper', class='Chopper', body_mesh=id
+            }))
+            assert(mc3.car.register_vehicle({
+                id='test-sport-bike', name='Test Sport Bike', class='SportBike',
+                physics='vp_ninja_03', body_mesh=id
+            }))
+            assert(not mc3.car.register_vehicle({
+                id='test-unknown-bike', name='Test Unknown Bike', class='Bike', body_mesh=id
+            }))
             assert(mc3.world.load_obj('test.obj'))
             local old = assert(mc3.world.spawn_mesh(id, 0, 0, 0, 0.01))
             assert(mc3.world.remove_mesh(old))
@@ -334,8 +344,8 @@ static void check_cars(const fs::path& external = {}) {
     kernel::W16(0x557EB4, external.empty() ? 2 : 3);
     for (int i = 0; i < (external.empty() ? 2 : 3); ++i) {
         kernel::W32(table + 40*i, 0x57000 + i*64);
-        const uint32_t type = i == 0 ? 4 : i == 1 ? 2 : 0;
-        const char* model = i == 0 ? "vp_muscle" : i == 1 ? "vp_test" : "vp_skyline_02";
+        const uint32_t type = i == 0 ? 4 : i == 1 ? 2 : 6;
+        const char* model = i == 0 ? "vp_muscle" : i == 1 ? "vp_test" : "vp_ninja_03";
         kernel::W32(table + 40*i + 8, type);
         put(0x57000+i*64, model);
         put(showroom + i*stride + 0xE3, model);
@@ -361,7 +371,7 @@ static void check_cars(const fs::path& external = {}) {
     assert(memory[count] == 1 + added && !memory[count+1] && cars::IsRegisteredCar(custom));
     assert(!cars::IsRegisteredCar(owned) && !cars::IsRegisteredCar(showroom + stride));
     const uint32_t expected_donor = external.empty() ? 1 : 2;
-    const char* expected_model = external.empty() ? "vp_test" : "vp_skyline_02";
+    const char* expected_model = external.empty() ? "vp_test" : "vp_ninja_03";
     assert(kernel::R32(custom + 4) == expected_donor && memory[custom + 0xE2] == 1);
     assert(std::strcmp(reinterpret_cast<char*>(memory+custom+0xE3), expected_model) == 0);
     assert(!cars::IgnoreOwnershipComparison(owned + 0xE3));
