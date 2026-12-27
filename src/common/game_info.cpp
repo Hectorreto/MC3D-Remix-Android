@@ -12,6 +12,7 @@
 #include "common/options.h"
 #include "core/log.h"
 #include "game/cheats_hook.h"
+#include "game/guest_mem_safe.h"
 
 namespace game {
 
@@ -150,8 +151,22 @@ const std::string& BootLanguage() {
     return language;
 }
 
-bool HasLanguages() { return false; }
-bool LanguageAvailable(const std::string& code) { return code == "int"; }
+// the Europe disc has English, French, German, Italian and Spanish; its XBE certificate is region 4 alone
+bool HasLanguages() {
+    const uint32_t cert_va = safe_mem::Read32(0x00010118u, 0u);
+    return cert_va >= 0x00010000u && safe_mem::Read32(cert_va + 0xA0u, 0u) == 4u;
+}
+
+bool LanguageAvailable(const std::string& code) { return code == "int" || HasLanguages(); }
+
+uint32_t ConsoleLanguage() {
+    const std::string& code = BootLanguage();
+    if (code == "deu") return 3;
+    if (code == "fra") return 4;
+    if (code == "esp") return 5;
+    if (code == "ita") return 6;
+    return 1;
+}
 bool HudShown() { return true; }
 
 }  // namespace game

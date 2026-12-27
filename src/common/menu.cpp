@@ -105,8 +105,8 @@ constexpr uint32_t kAudioOutputs[] = {audio::kOutputAuto, audio::kOutputMono, au
                                       audio::kOutputSurround};
 const char* const kAudioOutputNames[] = {"AUTOMATIC", "MONO", "2.0 STEREO", "5.1 SURROUND"};
 constexpr uint32_t kAudioEngines[] = {audio::kEngineOpenSLES, audio::kEngineAAudio};
-const char* const kLanguageNames[] = {"ENGLISH", "FRENCH", "GERMAN", "ITALIAN", "SPANISH",
-                                      "INDONESIAN"};  // as game::kLanguages
+// as game::kLanguages, each named in its own language
+const char* const kLanguageNames[] = {"English", "Français", "Deutsch", "Italiano", "Español"};
 constexpr uint32_t kFpsCaps[] = {30, 60, 90, 120, 144};
 
 int StepIndex(int index, int step, int count) {
@@ -192,6 +192,7 @@ constexpr Row kDisplayRows[] = {
     {Kind::Value, kScreenFilter, "Screen Filter"},
     {Kind::Value, kDisplayLogs, "Display Logs"},
     {Kind::Value, kVsync, "VSync"},
+    {Kind::Value, kLanguage, "Language"},
 };
 
 // native Quality Options rows (Draw Distance is shown only when Beta Features cheat "betaver" is active)

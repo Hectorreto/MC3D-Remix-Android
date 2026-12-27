@@ -1,3 +1,4 @@
+#include "common/options.h"
 #include "game/aspect_fix.h"
 #include "game/cheats_hook.h"
 #include "game/guest_mem_safe.h"
@@ -18,6 +19,9 @@
 extern "C" void __imp__sub_002D2290(X86Context& ctx, uint8_t* base);
 extern "C" void sub_002D2290(X86Context& ctx, uint8_t* base) {
     __imp__sub_002D2290(ctx, base);
+    // The game sets this PAL flag here on a PAL console, and without it loads the English menu strings alone.
+    // The console reports NTSC timing (60 Hz), so set only the flag.
+    if (game::HasLanguages()) base[0x00559960u] = 1u;
     game::aspect_fix::SyncPixelAspect();
 }
 

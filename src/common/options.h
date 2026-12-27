@@ -96,6 +96,7 @@ Options& Opt();
 const std::string& BootLanguage();
 bool HasLanguages();
 bool LanguageAvailable(const std::string& code);
+uint32_t ConsoleLanguage();  // BootLanguage() as the Xbox XC_LANGUAGE value
 void Loaded();
 inline std::atomic<float> g_fps{0};
 inline std::atomic<bool> g_hide_hud{false};
